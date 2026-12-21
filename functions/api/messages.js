@@ -1,4 +1,4 @@
-const PAGE_SIZE = 10;
+import { listMessages, query } from '../../lib/messages.js';
 const MAX_BYTES = 8192;
 const PRODUCTION = 'https://jay12138.pages.dev';
 const FIELDS = 'id, name, body, createdAt';
@@ -13,35 +13,13 @@ function fail(status, error) {
   throw json({ error }, status);
 }
 
-// D1 executes the schema checks and the query together, including on first use.
-async function query(db, statement) {
-  const [, , result] = await db.batch([
-    db.prepare(`CREATE TABLE IF NOT EXISTS messages (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      name TEXT NOT NULL, body TEXT NOT NULL,
-      createdAt INTEGER NOT NULL, bodyHash BLOB NOT NULL
-    )`),
-    db.prepare('CREATE INDEX IF NOT EXISTS messages_time ON messages(createdAt)'),
-    statement
-  ]);
-  if (!result.success) throw new Error('D1 unavailable');
-  return result.results;
-}
-
 async function list(db, params) {
   const before = params.get('before');
   if ([...params].length !== (before === null ? 0 : 1) ||
       (before !== null && (!/^[1-9]\d*$/.test(before) || !Number.isSafeInteger(Number(before))))) {
     fail(400, '分页参数无效，请刷新页面。');
   }
-  const rows = await query(db, db.prepare(`SELECT ${FIELDS} FROM messages
-    WHERE id < ? ORDER BY id DESC LIMIT ?`).bind(
-    before === null ? Number.MAX_SAFE_INTEGER : Number(before), PAGE_SIZE + 1
-  ));
-  return json({
-    messages: rows.slice(0, PAGE_SIZE),
-    nextBefore: rows.length > PAGE_SIZE ? rows[PAGE_SIZE - 1].id : null
-  });
+  return listMessages(db, before === null ? undefined : Number(before));
 }
 
 async function readForm(request) {

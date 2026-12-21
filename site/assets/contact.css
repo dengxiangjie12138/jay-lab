@@ -65,3 +65,8 @@
   .guestbook,.notice,#message-list h3,.guestbook label {font-size:19px}
   .guestbook input,.guestbook textarea {padding:16px}
 }
+
+.pin-label {display:inline-block; vertical-align:2px; margin-left:10px; font-size:12px; color:#735200; padding:2px 8px; background:#fff0b6; border-radius:4px}
+.owner-reply {background:#f0f8f7; border-left:3px solid var(--teal); padding:12px 18px; margin-top:16px; font-size:15px}
+.owner-reply strong {color:var(--teal); font-size:14px}
+#message-list .owner-reply p {margin-top:4px}

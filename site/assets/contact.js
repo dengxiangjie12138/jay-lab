@@ -85,6 +85,23 @@
     text.textContent = message.body
     header.append(author, time)
     article.append(header, text)
+    if (message.pinned) {
+      article.dataset.pinned = 'true'
+      const badge = document.createElement('span')
+      badge.className = 'pin-label'
+      badge.textContent = '置顶'
+      author.append(badge)
+    }
+    if (message.reply) {
+      const reply = document.createElement('div')
+      const by = document.createElement('strong')
+      const content = document.createElement('p')
+      reply.className = 'owner-reply'
+      by.textContent = 'Jay · 站长回复'
+      content.textContent = message.reply
+      reply.append(by, content)
+      article.append(reply)
+    }
     return article
   }
 
@@ -128,7 +145,7 @@
     feedback('')
     try {
       const { message } = await request('', data)
-      list.prepend(renderMessage(message))
+      list.insertBefore(renderMessage(message), list.querySelector('article:not([data-pinned])'))
       empty.hidden = true
       body.value = ''
       updateCount()

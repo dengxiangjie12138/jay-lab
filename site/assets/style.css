@@ -227,3 +227,7 @@ dd {margin:0; font-weight:600}
   .project-cat {margin-top:24px}
   .block {padding-block:clamp(74px,3.6vw,94px)}
 }
+
+.foot .admin-link {color:#c3d3db; white-space:nowrap}
+.foot .admin-link + a {margin-left:10px; white-space:nowrap}
+@media (min-width:851px) and (max-width:950px) { .bar nav {gap:1.6vw} .bar {gap:2vw} }

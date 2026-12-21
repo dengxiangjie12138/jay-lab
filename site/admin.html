@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020e17">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="same-origin">
+  <title>站长登录 · Jay Lab</title>
+  <link rel="icon" href="assets/pulse.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/admin.css">
+  <script defer src="assets/key.js"></script>
+  <script defer src="assets/admin.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  </svg>
+
+  <div id="login-screen">
+    <header class="login-header">
+      <a class="brand" href="/" aria-label="Jay Lab 首页"><img src="assets/pulse.svg" alt="">Jay Lab</a>
+      <a class="site-link" href="/">返回网站 <svg aria-hidden="true"><use href="#external"/></svg></a>
+    </header>
+    <main class="welcome">
+      <img class="bench" src="assets/bench.webp" width="1923" height="818" alt="">
+      <form id="login-form" method="dialog">
+        <h1>站长登录<span>.</span></h1>
+        <label for="username">账号</label>
+        <input id="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <label for="password">密码</label>
+        <div class="secret">
+          <input id="password" autocomplete="current-password" type="password" required>
+          <button id="show-password" type="button" aria-label="显示密码" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg>
+          </button>
+        </div>
+        <button class="primary" id="login-submit" type="submit" disabled>登录 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <p id="login-status" role="status" aria-live="polite"></p>
+        <noscript>请启用 JavaScript 后登录。</noscript>
+      </form>
+    </main>
+  </div>
+
+  <div id="dashboard" hidden>
+    <header class="top">
+      <div class="wrap">
+        <div class="bar">
+          <a class="brand" href="/" aria-label="Jay Lab 首页"><img src="assets/pulse.svg" alt="">Jay Lab</a>
+          <h1>站点管理</h1>
+          <a href="/" class="site-link" target="_blank" rel="noopener">查看网站 <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <button id="logout" type="button">退出</button>
+        </div>
+        <div role="tablist" aria-label="管理内容">
+          <button id="tab-posts" role="tab" aria-controls="posts-panel" aria-selected="true">动态</button>
+          <button id="tab-messages" role="tab" aria-controls="messages-panel" aria-selected="false" tabindex="-1">留言管理</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap workspace">
+      <section id="posts-panel" role="tabpanel" aria-labelledby="tab-posts">
+        <form id="post-form" class="paper" autocomplete="off">
+          <div class="heading">
+            <h2 id="editor-heading">发布动态</h2>
+            <button type="button" id="cancel-edit" hidden>取消编辑</button>
+          </div>
+          <div class="field">
+            <label for="post-title">标题 <small>选填</small></label>
+            <output for="post-title" id="title-count">0 / 100</output>
+          </div>
+          <input id="post-title" type="text" placeholder="给这条动态起个标题" aria-describedby="title-count">
+          <div class="field">
+            <label for="post-body">正文</label>
+            <output for="post-body" id="body-count">0 / 20000</output>
+          </div>
+          <textarea id="post-body" rows="8" placeholder="记录实验进展，或只分享照片…" aria-describedby="body-count"></textarea>
+          <div id="photo-list"></div>
+          <div class="attachments">
+            <label class="pick-file">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m4 18 4-4 3 3 5-6 5 6"/></svg>
+              添加图片
+              <input id="post-photos" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" multiple aria-describedby="photo-hint">
+            </label>
+            <small id="photo-hint">最多 3 张，自动压缩为 JPEG</small>
+          </div>
+          <div class="actions">
+            <button class="secondary" type="submit" id="save-draft">存为草稿</button>
+            <button class="primary" type="submit" id="publish">发布动态</button>
+          </div>
+          <p id="editor-notice" hidden></p>
+        </form>
+
+        <div class="paper">
+          <div class="heading">
+            <h2>全部动态</h2>
+            <button id="refresh-posts" type="button"><svg aria-hidden="true"><use href="#refresh"/></svg>刷新</button>
+          </div>
+          <div id="post-list"></div>
+          <p id="empty-posts" class="empty" hidden>还没有动态</p>
+          <button class="more" type="button" id="more-posts" hidden>加载更多动态</button>
+        </div>
+      </section>
+
+      <section id="messages-panel" class="paper" role="tabpanel" aria-labelledby="tab-messages" hidden>
+        <div class="heading">
+          <h2>全部留言</h2>
+          <button id="refresh-messages" type="button"><svg aria-hidden="true"><use href="#refresh"/></svg>刷新</button>
+        </div>
+        <div id="message-list"></div>
+        <p id="empty-messages" class="empty" hidden>还没有留言</p>
+        <button class="more" type="button" id="more-messages" hidden>加载更多留言</button>
+      </section>
+    </main>
+    <p id="admin-status" role="status" aria-live="polite"></p>
+  </div>
+</body>
+</html>
