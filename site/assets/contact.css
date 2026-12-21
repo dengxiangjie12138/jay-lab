@@ -1,0 +1,67 @@
+.contact {min-height: 100vh; display:flex; flex-direction:column}
+.contact footer {margin-top:auto}
+.contact .bar {border-bottom:1px solid #ffffff22}
+.contact-intro {background:linear-gradient(110deg,var(--night) 15%,#092333); color:white}
+.contact-banner {display:flex; align-items:center; justify-content:space-between; gap:5%; padding-block:clamp(34px,3vw,64px)}
+.contact-banner h1 {font-size:clamp(40px,4vw,74px); line-height:1.23; letter-spacing:-.045em}
+.contact-banner p {margin-top:16px; color:#d3e1e6; font-size:clamp(16px,1.2vw,22px); text-wrap:balance}
+.signal {width:38%; min-width:0; flex:none; height:auto}
+.guestbook {display:grid; grid-template-columns:42fr 48fr; align-items:start; gap:9%; padding-block:clamp(44px,4.5vw,86px)}
+.guestbook section {min-width:0}
+.guestbook h2 {font-size:clamp(24px,1.95vw,34px); line-height:1.4}
+.notice,#empty-messages,#list-status,#message-status {color:var(--muted); font-size:15px}
+.notice {margin-top:12px; max-width:31em}
+.guestbook form {margin-top:24px}
+.guestbook label {font-weight:700; font-size:15px}
+.guestbook label span,#message-count {margin-left:6px; font-weight:400; font-size:14px; color:var(--muted)}
+.guestbook input,.guestbook textarea {
+  display:block; background:#f7f9fa; border:1px solid #c8d5da; border-radius:7px;
+  padding:11px 15px; width:100%; font:inherit; line-height:1.62; color:var(--ink); margin-top:8px
+}
+.guestbook input::placeholder,.guestbook textarea::placeholder {color:#687982}
+.guestbook input:focus,.guestbook textarea:focus {background:white; outline:2px solid #218180; outline-offset:1px}
+.body-label,.message-heading,#message-list header {display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+.body-label {margin-top:21px}
+#message-count {font-family:var(--mono)}
+.guestbook textarea {resize:vertical; min-height:120px; max-height:50vh}
+.message-submit {display:flex; align-items:center; gap:17px; margin-top:22px}
+.message-submit button {flex:none}
+.guestbook button:disabled {opacity:.56; cursor:default; transform:none}
+#message-status[data-kind="error"] {color:#a63520}
+#message-status[data-kind="success"] {color:var(--teal)}
+.message-heading {border-bottom: 1px solid var(--rule); padding-bottom:16px; align-items:center}
+#refresh-messages {display:inline-flex; align-items:center; color:var(--teal); gap:6px; font-size:15px; padding:6px 2px}
+#refresh-messages:hover,#more-messages:hover {color:var(--ink)}
+#refresh-messages svg {width:19px; height:19px}
+#empty-messages {padding:clamp(62px,7vw,116px) 0; text-align:center}
+#empty-messages svg {margin:0 auto 18px; width:122px}
+#message-list article {padding:22px 0 25px; border-bottom:1px solid var(--rule); overflow-wrap:anywhere}
+#message-list h3 {font-size:17px; line-height:1.52; unicode-bidi:plaintext}
+#message-list h3::before {content:""; display:inline-block; height:10px; width:10px; background:var(--yellow); border-radius:50%; margin-right:10px}
+#message-list time {font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums}
+#message-list p {white-space:pre-wrap; color:#304650; margin-top:10px; unicode-bidi:plaintext}
+#message-list header {flex-wrap:wrap}
+#more-messages {margin-top:20px; font-weight:bold; color:var(--teal)}
+#list-status:not(:empty) {padding-top:24px}
+@media(max-width:1000px) {
+  .guestbook {gap:6%}
+  .message-submit {align-items:flex-start; flex-direction:column; gap:8px}
+}
+@media(max-width:760px) {
+  .contact-banner {display:block; position:relative; padding-block:30px}
+  .signal {position:absolute; right:0; top:34px; width:min(36%,170px)}
+  .contact-banner h1 {font-size:clamp(29px,8vw,40px)}
+  .contact-banner p {font-size:15px; margin-top:15px; text-wrap:pretty}
+  .guestbook {grid-template-columns:100%; gap:36px; padding-block:32px 48px}
+  .guestbook form {margin-top:18px}
+  .guestbook textarea {height:128px}
+  .guestbook input,.guestbook textarea {font-size:16px}
+  .message-submit {margin-top:16px}
+  #empty-messages {padding:40px 0 10px}
+  .notice {font-size:14px}
+  #message-list header {gap:5px}
+}
+@media(min-width:1960px) {
+  .guestbook,.notice,#message-list h3,.guestbook label {font-size:19px}
+  .guestbook input,.guestbook textarea {padding:16px}
+}

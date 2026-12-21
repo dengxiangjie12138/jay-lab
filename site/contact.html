@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020e17">
+  <title>联系我 · 公开留言板 · Jay Lab</title>
+  <meta name="description" content="Jay Lab 的公开留言板。和 Jay 聊聊数字电源、嵌入式开发和波形实验，无需登录。">
+  <link rel="icon" href="assets/pulse.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/contact.css">
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/contact.js"></script>
+</head>
+<body class="detail contact" id="home">
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="Jay Lab 首页"><img src="assets/pulse.svg" width="44" height="36" alt="">Jay Lab</a>
+      <nav aria-label="主导航" id="navigation">
+        <a href="index.html#home">首页</a>
+        <a href="index.html#projects">作品集</a>
+        <a href="index.html#lab">波形实验室</a>
+        <a href="index.html#notes">实验笔记</a>
+        <a href="index.html#about">关于我</a>
+        <a href="contact.html" aria-current="page">联系我</a>
+      </nav>
+      <a class="github" href="https://github.com/dengxiangjie12138" target="_blank" rel="noopener noreferrer" aria-label="Jay 的 GitHub，打开新标签页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.39c.6.11.82-.26.82-.58l-.02-2.24c-3.34.72-4.04-1.42-4.04-1.42-.54-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.31 3.48 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.39 1.24-3.23-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18a4.66 4.66 0 0 1 1.24 3.23c0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.1.82 2.23l-.01 3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button aria-label="展开导航" id="toggle" type="button" aria-controls="navigation" aria-expanded="false"><svg class="icon open" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8H21M3 16h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="contact-intro">
+      <div class="wrap contact-banner">
+        <div>
+          <h1>公开留言板<span class="dot">.</span></h1>
+          <p>最近在做什么电路？在这里聊聊你的项目，也欢迎给波形实验室提建议。</p>
+        </div>
+        <svg class="signal" viewBox="0 0 480 156" fill="none" aria-hidden="true">
+          <defs>
+            <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1.7" cy="1.7" r="1.3" fill="#90adbf" opacity=".42"/></pattern>
+            <linearGradient id="edge"><stop stop-color="white" stop-opacity="0"/><stop offset=".32" stop-color="white"/><stop offset=".82" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+            <mask id="grid"><rect width="480" height="156" fill="url(#edge)"/></mask>
+          </defs>
+          <g mask="url(#grid)">
+            <rect width="480" height="156" fill="url(#dots)"/>
+            <path d="M8 78h478" stroke="#466370" stroke-dasharray="5 6"/>
+            <path d="M0 91h80l24-30 40 54 40-54 27 36h34" stroke="#3ee4c2" stroke-width="2.7" stroke-linejoin="round"/>
+            <path d="M0 58h102V34h40v24h40V34h40v24h30" stroke="#ffcf32" stroke-width="2.7" stroke-linejoin="round"/>
+            <path d="M365 76h24v27h28V76h68" stroke="#ffcf32" stroke-width="2.7" stroke-linejoin="round"/>
+            <path d="M337 116h47l19 23 33-41 20 26h29" stroke="#3ee4c2" stroke-width="2.7" stroke-linejoin="round"/>
+          </g>
+          <path fill="#092433" stroke="#3ee4c2" stroke-width="3" d="M304 65h60a12 12 0 0 1 12 12v35a12 12 0 0 1-12 12h-6v15l-20-15h-34a12 12 0 0 1-12-12V77a12 12 0 0 1 12-12Z" stroke-linejoin="round"/>
+          <path fill="#061722" stroke="#ffcf32" stroke-width="3" d="M246 22h76a14 14 0 0 1 14 14v47a14 14 0 0 1-14 14h-42l-25 19V97h-9a14 14 0 0 1-14-14V36a14 14 0 0 1 14-14Z" stroke-linejoin="round"/>
+          <path d="M251 61h12l8-20 12 37 11-32 7 15h15" stroke="#ffcf32" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="wrap guestbook">
+      <section aria-labelledby="compose-heading">
+        <h2 id="compose-heading">写条留言</h2>
+        <p class="notice" id="notice">无需登录，发布后所有人可见。请勿留下电话、邮箱等隐私信息。</p>
+        <noscript>请开启 JavaScript 查看和发布留言。</noscript>
+        <form id="message-form" method="post" action="/api/messages" aria-describedby="notice">
+          <label for="message-name">昵称 <span>选填</span></label>
+          <input id="message-name" type="text" name="name" autocomplete="nickname" placeholder="留空显示为匿名访客">
+          <div class="body-label">
+            <label for="message-body">留言内容</label>
+            <span id="message-count">0 / 500</span>
+          </div>
+          <textarea id="message-body" name="body" rows="5" placeholder="写点想说的吧…" required aria-describedby="message-count"></textarea>
+          <div hidden aria-hidden="true"><label for="message-website">请留空</label><input id="message-website" name="website" autocomplete="off" tabindex="-1"></div>
+          <div class="message-submit">
+            <button type="submit" class="cta" disabled><span>公开留言</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-7 18-3.5-7.5L3 10l18-7ZM10.5 13.5 21 3"/></svg></button>
+            <p id="message-status" role="status"></p>
+          </div>
+        </form>
+      </section>
+      <section class="messages" aria-labelledby="messages-heading">
+        <div class="message-heading">
+          <h2 id="messages-heading">最新留言</h2>
+          <button type="button" id="refresh-messages">
+            <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6"/></svg>刷新
+          </button>
+        </div>
+        <p id="list-status" role="status"></p>
+        <div hidden id="empty-messages">
+          <svg viewBox="0 0 136 36" aria-hidden="true"><path d="M2 18h36l6-7 7 14 10-22 13 30 9-24 7 16 6-7h38" stroke="#478783" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle r="4" cx="96" cy="18" fill="#ffcf32"/></svg>
+          <p>还没有留言，来写下第一条吧。</p>
+        </div>
+        <div id="message-list"></div>
+        <button type="button" id="more-messages" hidden>查看更多留言 ↓</button>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>© Jay Lab</span>
+      <span>访客昵称未经身份验证。</span>
+      <a href="#home">回到顶部 <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

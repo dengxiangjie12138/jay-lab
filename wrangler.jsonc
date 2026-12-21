@@ -1,0 +1,16 @@
+{
+  "name": "jay12138",
+  "pages_build_output_dir": "./site",
+  "compatibility_date": "2026-01-01",
+  "env": {
+    "production": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "jay-lab-guestbook",
+          "database_id": "aa9b6332-4eab-418a-b9ad-1875ab54e11e"
+        }
+      ]
+    }
+  }
+}
