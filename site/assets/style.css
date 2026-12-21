@@ -208,3 +208,22 @@ dd {margin:0; font-weight:600}
   .cta {gap:10px; padding-inline:15px}
   .project h3 {font-size:20px}
 }
+
+/* 大屏保留示波器与工作台的构图 */
+@media(min-width:1960px) {
+  .wrap {max-width: clamp(1280px,64vw,1740px)}
+  .intro {min-height: min(42.55vw, max(845px,84svh))}
+  .lead h1 {font-size: clamp(86px,4.38vw,114px)}
+  .lead p {font-size: clamp(22px,1.07vw,26px); margin: 24px 0 44px}
+  .bar {height:clamp(92px,4.6vw,128px)}
+  .bar nav a,.github,.actions a,.filters button,.project p,.tip,.entry {font-size:clamp(16px,.79vw,21px)}
+  .brand {font-size:clamp(28px,1.3vw,38px)}
+  .brand img {width:1.48em}
+  .actions {gap: 44px}
+  .actions .cta {padding-inline: 1.65em; height: 3.15em}
+  .project h3 {font-size:clamp(25px,1.23vw,32px)}
+  .project-cat, summary span, .foot {font-size:17px}
+  .notebook summary strong {font-size:24px}
+  .project-cat {margin-top:24px}
+  .block {padding-block:clamp(74px,3.6vw,94px)}
+}
