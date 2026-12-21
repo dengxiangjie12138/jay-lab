@@ -43,7 +43,7 @@ Jay 的数字电源与嵌入式个人作品站。静态页面使用原生 HTML�
 
 ## 公开留言板
 
-导航栏「联系我」通往 [公开留言板](https://jay12138.pages.dev/contact)。任何访客都能读写，昵称未经验证，留空时显示为“匿名访客”。不要用留言板传递私人信息。每条最多 500 个 Unicode 码点，每页 10 条，置顶优先，其余按新到旧显示。点击刷新可查看新留言。
+导航栏「留言板」通往 [公开留言板](https://jay12138.pages.dev/contact)。任何访客都能读写，昵称未经验证，留空时显示为“匿名访客”。不要用留言板传递私人信息。每条最多 500 个 Unicode 码点，每页 10 条，置顶优先，其余按新到旧显示。点击刷新可查看新留言。
 
 - `site/contact.html`、`site/assets/contact.css`、`site/assets/contact.js` 负责页面和交互。用户输入只以纯文本显示。
 - `site/_routes.json` 仅让 `/api/messages`、`/api/admin`、`/api/posts` 和 `/api/photo` 进入函数。
