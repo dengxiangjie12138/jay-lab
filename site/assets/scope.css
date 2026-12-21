@@ -1,0 +1,171 @@
+#scope {
+  --yellow: #ffcf32;
+  --mint: #42e2c0;
+  --subtle: #a4bac6;
+  --pad: clamp(24px, 3vw, 44px);
+  display: grid;
+  grid-template-columns: minmax(268px, 28%) minmax(0, 1fr);
+  background: #061822;
+  color: #f6fbff;
+  font-size: 14px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  border-radius: 14px;
+}
+#scope .scope-controls,
+#scope .scope-display {
+  min-width: 0;
+  padding: var(--pad);
+}
+#scope .scope-controls {
+  display: grid;
+  align-content: space-between;
+  gap: 26px;
+  border-right: 1px solid #223945;
+}
+#scope .scope-heading,
+#scope .scope-label,
+#scope .scope-limits,
+#scope .scope-stats div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#scope .scope-heading strong {
+  font-size: 21px;
+  font-weight: 600;
+}
+#scope .scope-heading span,
+#scope .scope-label,
+#scope .scope-stats {
+  color: var(--subtle);
+}
+#scope .scope-phases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-top: 10px;
+}
+#scope .scope-phases button {
+  height: 40px;
+  padding: 0;
+  border-radius: 5px;
+  background: #162e3a;
+  color: #f6fbff;
+  cursor: pointer;
+}
+#scope .scope-phases button[aria-pressed="false"]:hover { background: #244555; }
+#scope .scope-phases [aria-pressed="true"] {
+  background: var(--yellow);
+  color: #061822;
+  font-weight: 700;
+}
+#scope :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+#scope output {
+  color: var(--yellow);
+  font-size: 21px;
+  font-weight: 600;
+}
+#scope #scope-duty {
+  display: block;
+  width: 100%;
+  margin: 4px 0 0;
+  height: 32px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: linear-gradient(to right, var(--yellow) var(--duty, 40%), #34505d var(--duty, 40%)) center / 100% 4px no-repeat;
+  cursor: pointer;
+}
+#scope #scope-duty::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--yellow);
+  border-radius: 50%;
+}
+#scope #scope-duty::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--yellow);
+  border: 0;
+  border-radius: 50%;
+}
+#scope .scope-limits,
+#scope small {
+  color: var(--subtle);
+  font-size: 12px;
+}
+#scope .scope-stats {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid #223945;
+  padding-top: 20px;
+}
+#scope .scope-stats strong { color: #f6fbff; font-weight: 500; }
+#scope .scope-display {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+#scope .scope-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  font-size: 13px;
+}
+#scope .scope-legend small { margin-left: auto; }
+#scope .scope-legend span::before {
+  display: inline-block;
+  vertical-align: middle;
+  content: "";
+  width: 18px;
+  height: 3px;
+  margin-right: 7px;
+  background: var(--yellow);
+}
+#scope .scope-legend span + span::before { background: var(--mint); }
+#scope svg {
+  display: block;
+  flex: 1 0 auto;
+  width: 100%;
+  height: 320px;
+  overflow: visible;
+}
+#scope svg text { fill: var(--subtle); font-size: 11px; }
+#scope svg .channel { fill: #e6f3fa; font-size: 12px; }
+#scope svg .grid { stroke: #28414d; stroke-width: 1; }
+#scope svg .minor { stroke: #1c343f; stroke-dasharray: 3 4; }
+#scope svg .pwm { color: var(--yellow); }
+#scope svg .sum { color: var(--mint); }
+#scope svg .wave { fill: none; stroke: currentColor; stroke-width: 2; }
+#scope svg .shade { fill: currentColor; opacity: .075; }
+
+@media (max-width: 860px) {
+  #scope { grid-template-columns: 1fr; }
+  #scope .scope-controls {
+    gap: 18px;
+    border-right: 0;
+    border-bottom: 1px solid #223945;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 34px;
+  }
+  #scope .scope-heading,
+  #scope .scope-stats { grid-column: 1 / -1; }
+  #scope .scope-stats { grid-template-columns: 1fr 1fr; column-gap: 34px; padding-top: 14px; }
+  #scope .scope-display { gap: 16px; }
+}
+@media (max-width: 600px) {
+  #scope { --pad: 18px; border-radius: 10px; }
+  #scope .scope-controls,
+  #scope .scope-stats { grid-template-columns: 1fr; }
+  #scope .scope-controls { gap: 14px; }
+  #scope .scope-stats { gap: 6px; font-size: 13px; }
+  #scope .scope-legend { gap: 6px 14px; font-size: 12px; }
+  #scope .scope-legend small { width: 100%; }
+  #scope svg { height: 290px; }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020e17">
+  <title>3 kW 级非隔离 DC/DC · Jay Lab</title>
+  <meta name="description" content="在 100 kHz 下，让多路功率级错开工作。">
+  <link rel="icon" href="assets/pulse.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body class="detail" id="home">
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="Jay Lab 首页"><img src="assets/pulse.svg" width="44" height="36" alt="">Jay Lab</a>
+      <nav aria-label="主导航" id="navigation">
+        <a href="index.html#home">首页</a>
+        <a href="index.html#projects" aria-current="location">作品集</a>
+        <a href="index.html#lab">波形实验室</a>
+        <a href="index.html#notes">实验笔记</a>
+        <a href="index.html#about">关于我</a>
+      </nav>
+      <a class="github" href="https://github.com/dengxiangjie12138" target="_blank" rel="noopener noreferrer" aria-label="Jay 的 GitHub，打开新标签页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.39c.6.11.82-.26.82-.58l-.02-2.24c-3.34.72-4.04-1.42-4.04-1.42-.54-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.31 3.48 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.39 1.24-3.23-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18a4.66 4.66 0 0 1 1.24 3.23c0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.1.82 2.23l-.01 3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button aria-label="展开导航" id="toggle" type="button" aria-controls="navigation" aria-expanded="false"><svg class="icon open" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8H21M3 16h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </div>
+  </header>
+  <main class="wrap detail-page">
+    <a class="back" href="index.html#projects"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>全部作品</a>
+    <article>
+      <div class="detail-intro">
+        <div>
+          <div class="project-cat">数字电源</div>
+          <h1>3 kW 级非隔离 DC/DC</h1>
+          <p>在非隔离 DC/DC 项目里，我用 GD32G553 做数字控制，功率级采用硅 MOSFET。功率做到 3 kW 左右之后，我尤其在意每一相什么时候开、各自分到多少电流。</p>
+          <dl><div><dt>功率量级</dt><dd>约 3 kW</dd></div><div><dt>开关频率</dt><dd>100 kHz</dd></div><div><dt>功率级</dt><dd>硅 MOSFET · 硬开关</dd></div></dl>
+        </div>
+        <figure>
+          <img src="assets/power.webp" alt="两只铜线绕制的环形电感与功率器件" width="1536" height="1024">
+          <figcaption>AI 场景示意图，器件与布局仅作示意</figcaption>
+        </figure>
+      </div>
+      <div class="reading">
+        <h2>两路时钟，错开半个周期</h2>
+        <p>100 kHz 对应 10 μs 的周期。把第二相的起点延后 5 μs，两相的上升沿就会轮流出现。每相仍以 100 kHz 工作。</p>
+        <p>如果每相占空比为 40%，一相每次导通 4 μs，下一相在第 5 μs 接手。中间这 1 μs 的空隙，只代表这两路 PWM 都处于低电平，电感里仍然可以有电流。</p>
+        <h2>再加一相，值不值？</h2>
+        <p>相数多了，每相平均分担的电流可以更小，但驱动、采样和均流也更复杂。我会把空间、温升和纹波放到一起比较，再决定该做两相还是多相。</p>
+        <p>首页的波形实验室可以直接对比各相的时序。想看一个有意思的临界点，可以选两相，把占空比慢慢推到 50%。</p>
+        <a class="cta" href="index.html#lab">试试交错波形<svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </article>
+    <a class="up-next" href="firmware.html"><span>下一件作品</span><strong>GD32G553 数字电源控制</strong><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>© Jay Lab</span>
+      <span>站内配图由 AI 生成，仅作示意。</span>
+      <a href="#home">回到顶部 <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
