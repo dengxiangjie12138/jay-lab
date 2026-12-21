@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020e17">
+  <title>两相交错，占空比刚好 50% 会怎样？ · Jay Lab</title>
+  <meta name="description" content="两路 100 kHz PWM 错开 180°，比较 40%、50% 和 60% 占空比下的相间交接。">
+  <link rel="icon" href="assets/pulse.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/article.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body class="detail" id="home">
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="Jay Lab 首页"><img src="assets/pulse.svg" width="44" height="36" alt="">Jay Lab</a>
+      <nav aria-label="主导航" id="navigation">
+        <a href="index.html">首页</a>
+        <a href="projects.html">作品集</a>
+        <a href="feed.html">动态</a>
+        <a href="notes.html" aria-current="location">实验笔记</a>
+        <a href="about.html">关于我</a>
+        <a href="contact.html">留言板</a>
+      </nav>
+      <a class="github" href="https://github.com/dengxiangjie12138" target="_blank" rel="noopener noreferrer" aria-label="Jay 的 GitHub，打开新标签页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.39c.6.11.82-.26.82-.58l-.02-2.24c-3.34.72-4.04-1.42-4.04-1.42-.54-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.31 3.48 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.39 1.24-3.23-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18a4.66 4.66 0 0 1 1.24 3.23c0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.1.82 2.23l-.01 3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button aria-label="展开导航" id="toggle" type="button" aria-controls="navigation" aria-expanded="false"><svg class="icon open" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8H21M3 16h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      <a class="owner-link" href="admin.html" title="站长登录" aria-label="站长登录">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="8.4" r="3.6"/><path d="M5 19c.5-3.3 3.1-5 7-5s6.5 1.7 7 5"/></svg>
+      </a>
+    </div>
+  </header>
+  <main class="wrap detail-page">
+    <a class="back" href="notes.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>返回实验笔记</a>
+    <article>
+      <div class="note-lead">
+        <div>
+          <div class="project-cat">PWM 时序</div>
+          <h1><span>两相交错，</span>占空比刚好 50% 会怎样？</h1>
+          <p>两路 PWM 错开半个周期，每路的高电平也恰好持续半个周期。理想情况下，A 相刚落下，B 相就升起，<strong>始终有且只有一相处于高电平</strong>。</p>
+        </div>
+        <figure>
+          <svg class="note-plot" viewBox="0 0 480 270" role="img" aria-labelledby="plot-title plot-desc">
+            <title id="plot-title">两相交错 PWM 在 50% 占空比下的理想时序</title>
+            <desc id="plot-desc">A 相在 0 到 5 和 10 到 15 微秒内为高电平。B 相在 5 到 10 和 15 到 20 微秒内为高电平。高电平相数始终为 1。</desc>
+            <g class="dim">
+              <text x="24" y="33">100 kHz</text>
+              <text x="456" y="33" text-anchor="end">相差 180°</text>
+            </g>
+            <path class="grid" d="M88 45V222M174 45V222M260 45V222M346 45V222M432 45V222M88 54H432M88 90H432M88 116H432M88 152H432"/>
+            <g class="amber">
+              <text x="23" y="79">A 相</text>
+              <path fill="currentColor" opacity=".11" d="M88 54h86v36H88ZM260 54h86v36h-86Z"/>
+              <path class="trace" d="M78 90H88V54H174V90H260V54H346V90H432V54H442"/>
+            </g>
+            <g class="mint">
+              <text x="23" y="141">B 相</text>
+              <path fill="currentColor" opacity=".11" d="M174 116h86v36h-86ZM346 116h86v36h-86Z"/>
+              <path class="trace" d="M78 116H88V152H174V116H260V152H346V116H432V152H442"/>
+            </g>
+            <text x="23" y="205">相数</text>
+            <path class="trace" d="M78 198H442"/>
+            <text x="452" y="205">1</text>
+            <g class="dim" text-anchor="middle">
+              <text x="42" y="248">μs</text>
+              <text x="88" y="248">0</text>
+              <text x="174" y="248">5</text>
+              <text x="260" y="248">10</text>
+              <text x="346" y="248">15</text>
+              <text x="432" y="248">20</text>
+            </g>
+          </svg>
+          <figcaption>每相占空比为 50%。白线记录同时处于高电平的相数。</figcaption>
+        </figure>
+      </div>
+      <div class="note-copy">
+        <h2>交接发生在第 5 μs</h2>
+        <p>100 kHz 对应 10 μs 的周期。两相错开 180°，所以 B 相比 A 相晚 5 μs 开始。再算脉宽，10 μs × 50% 恰好也是 5 μs。</p>
+        <p>从 A 相的上升沿开始计时。前 5 μs，A 相为高，B 相为低。后 5 μs，两相交换。到了第 10 μs，A 相重新升起，下一轮开始。</p>
+        <h2>占空比再多一点，会怎样？</h2>
+        <p>保持两路上升沿的间隔不变，只改高电平的宽度。每次交接时，多出来的那段脉宽会让两相重叠，少掉的那段则会留下空隙。</p>
+        <table aria-label="两相错开半个周期时，不同占空比的交接情况">
+          <thead><tr><th scope="col">每相占空比</th><th scope="col">脉宽</th><th scope="col">每次交接</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">40%</th><td>4 μs</td><td>空出 1 μs</td></tr>
+            <tr class="target"><th scope="row">50%</th><td>5 μs</td><td>刚好衔接</td></tr>
+            <tr><th scope="row">60%</th><td>6 μs</td><td>重叠 1 μs</td></tr>
+          </tbody>
+        </table>
+        <h2>电流纹波也会消失吗？</h2>
+        <p>单看白线还不能下结论。它只给高电平记 1，给低电平记 0。即便两路 PWM 都为低，电感里也可以有电流。</p>
+        <p>拿连续导通的两相 Buck 来说，要让两相电感电流之和保持不变，同一段时间内，A 相增加的电流得恰好抵消 B 相减少的电流。实际能抵消多少，还要看电路拓扑、两只电感的感量和两相时序的一致性。</p>
+      </div>
+    </article>
+    <a class="up-next" href="note-loss.html"><span>下一篇笔记</span><strong>3 kW 逆变器，效率差一个点呢？</strong><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>© Jay Lab</span>
+      <span>站内配图由 AI 生成，仅作示意。</span>
+      <a href="#home">回到顶部 <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

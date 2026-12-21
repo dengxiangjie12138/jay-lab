@@ -25,11 +25,11 @@ Jay 的数字电源与嵌入式个人作品站。静态页面使用原生 HTML�
 
 ## 站长后台与动态
 
-- [站长登录](https://jay12138.pages.dev/admin) 也可从页面底部进入。只有一个站长账号，无注册入口。访客看动态和留公开留言均无需登录。
+- [站长登录](https://jay12138.pages.dev/admin) 可从各页面右上角的圆形人像图标进入。只有一个站长账号，无注册入口。访客看动态和留公开留言均无需登录。
 - 在「动态」写正文或选图，标题可留空。每条最多 100 字标题、20,000 字正文、3 张图。图片由浏览器压缩为 JPEG，每张不超过 400 KiB，原图请自行保留。内容按纯文本显示。
 - 「存为草稿」只给站长看。「发布动态」后，访客在 [动态](https://jay12138.pages.dev/feed) 刷新即可看到最新内容。编辑已发布内容时可以更新或转回草稿。删除会一并移除配图。撤回无法收回访客此前保存的副本。
 - 「留言管理」可查看全部、置顶、隐藏、恢复、回复或删除。回复会带有站长标记。隐藏保留原内容，删除会连同回复一起删除。原有留言仍在 `messages` 表，附加状态保存在 `message_meta`。
-- 发文、处理留言都直接更新 D1，无需推送 Git。作品集、实验笔记、波形实验室等内容仍按静态文件维护。
+- 发文、处理留言都直接更新 D1，无需推送 Git。作品集、实验笔记和个人简介仍按静态文件维护。
 
 ### 登录与重设
 
@@ -60,25 +60,31 @@ SELECT id, name, body, datetime(createdAt / 1000, 'unixepoch') AS utc
 FROM messages ORDER BY id DESC LIMIT 20;
 ```
 
-本机可使用 Node.js 24 运行 `node --test --test-isolation=none tests/admin.test.mjs tests/messages.test.mjs tests/posts.test.mjs`，测试只使用内存数据库。需要联调网页时，在仓库根目录运行 `npx wrangler pages dev site --d1 DB`，使用终端显示的本地网址。不要为测试绑定远程生产库。
+本机可使用 Node.js 24 运行 `node --test --test-isolation=none tests/admin.test.mjs tests/messages.test.mjs tests/posts.test.mjs tests/pages.test.mjs`，检查站内链接、导航、图文和权限。数据库测试只使用内存数据。需要联调网页时，在仓库根目录运行 `npx wrangler pages dev site --d1 DB`，使用终端显示的本地网址。不要为测试绑定远程生产库。
 
 [Pages 数据库绑定说明](https://developers.cloudflare.com/pages/functions/bindings/#d1-databases) · [Pages 路由规则](https://developers.cloudflare.com/pages/functions/routing/)
 
-## 编辑内容
+## 静态页面
 
-| 文件 | 对应内容 |
+每页都是可直接打开的 HTML 文件。使用同目录的相对链接，例如 `<a href="note-pwm.html">两相交错时序</a>`。本地双击打开也能正常跳转。线上可以直接分享 [这篇笔记](https://jay12138.pages.dev/note-pwm) 的地址。
+
+| 文件 | 用途 |
 | --- | --- |
-| `site/index.html` | 首页、作品分类、实验笔记、个人简介 |
-| `site/power.html` | 非隔离 DC/DC 项目 |
-| `site/firmware.html` | 数字电源控制 |
-| `site/slim.html` | 超薄户外电源概念 |
-| `site/404.html` | 访问不存在的地址时显示的页面 |
-| `site/assets/style.css` | 导航、布局、字体、配色和手机样式 |
-| `site/assets/site.js` | 移动端菜单、作品筛选和笔记里的演示链接 |
-| `site/assets/scope.js`、`scope.css` | 理想交错 PWM 波形演示与样式 |
-| `site/assets/*.webp` | 工作台背景和项目配图 |
+| `site/index.html` | 大图轮播、精选作品和笔记入口 |
+| `site/projects.html` | 全部作品 |
+| `site/category-power.html`、`category-embedded.html`、`category-design.html` | 数字电源、嵌入式、概念设计的独立分类页 |
+| `site/power.html`、`firmware.html`、`slim.html` | 三件作品的详情页 |
+| `site/notes.html` | 实验笔记目录 |
+| `site/note-pwm.html`、`note-loss.html`、`note-inductor.html` | 三篇笔记正文和静态示意图 |
+| `site/about.html` | 关于我 |
+| `site/feed.html`、`contact.html`、`admin.html` | 动态、留言板、站长登录 |
+| `site/assets/style.css`、`site.js` | 公共样式与手机菜单 |
+| `site/assets/carousel.css`、`carousel.js` | 首页轮播图与手动切换 |
+| `site/assets/article.css` | 笔记正文、表格和插图 |
 
-新增作品时，复制一个详情页并更新标题、描述、正文和图片。在首页的 `.collection` 中复制一个 `.project`，链接到新页面。分类筛选根据 `.project-cat` 的文字匹配按钮。如有新分类，同步在 `.filters` 中增加同名按钮。详情页底部的“下一件作品”也要指向正确的页面。
+新增内容时可复制一篇同类页面，改文件名、标题、摘要和正文。只想在首页推荐时，往 `index.html` 对应区域添加一个链接即可。要在目录中也展示，再到相应的列表页加链接。分类和笔记都不依赖前端路由或构建工具。
+
+波形实验室已停用。原脚本和样式留在仓库的 `archive/waveform/` 里，线上页面不加载它们。
 
 ## 日常更新
 

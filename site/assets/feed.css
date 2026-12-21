@@ -10,8 +10,6 @@
 }
 .feed footer {margin-top:auto}
 .feed [hidden] {display:none}
-.feed .foot .admin-link {color:var(--soft); margin-left:0; font-size:13px}
-.feed .foot .admin-link:hover {color:var(--yellow)}
 .feed .bar {border-bottom:1px solid #ffffff22}
 .feed-intro {background:linear-gradient(110deg,var(--night) 15%,#092333); border-bottom:1px solid var(--line)}
 .feed-banner {display:flex; align-items:center; justify-content:space-between; gap:4%; padding-block:clamp(28px,2.75vw,54px)}

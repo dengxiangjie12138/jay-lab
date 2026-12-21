@@ -8,38 +8,73 @@
   <meta name="description" content="Jay 的个人作品与实验笔记，记录数字电源、嵌入式固件和产品构思。">
   <link rel="icon" href="assets/pulse.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/scope.css">
-  <script defer src="assets/scope.js"></script>
+  <link rel="stylesheet" href="assets/carousel.css">
   <script defer src="assets/site.js"></script>
+  <script defer src="assets/carousel.js"></script>
 </head>
-<body id="home">
+<body class="home" id="home">
   <header class="masthead">
     <div class="wrap bar">
       <a class="brand" href="index.html" aria-label="Jay Lab 首页"><img src="assets/pulse.svg" width="44" height="36" alt="">Jay Lab</a>
       <nav aria-label="主导航" id="navigation">
-        <a href="#home" aria-current="location">首页</a>
-        <a href="#projects">作品集</a>
+        <a href="index.html" aria-current="page">首页</a>
+        <a href="projects.html">作品集</a>
         <a href="feed.html">动态</a>
-        <a href="#lab">波形实验室</a>
-        <a href="#notes">实验笔记</a>
-        <a href="#about">关于我</a>
+        <a href="notes.html">实验笔记</a>
+        <a href="about.html">关于我</a>
         <a href="contact.html">留言板</a>
       </nav>
       <a class="github" href="https://github.com/dengxiangjie12138" target="_blank" rel="noopener noreferrer" aria-label="Jay 的 GitHub，打开新标签页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.39c.6.11.82-.26.82-.58l-.02-2.24c-3.34.72-4.04-1.42-4.04-1.42-.54-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.31 3.48 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.39 1.24-3.23-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18a4.66 4.66 0 0 1 1.24 3.23c0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.1.82 2.23l-.01 3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       <button aria-label="展开导航" id="toggle" type="button" aria-controls="navigation" aria-expanded="false"><svg class="icon open" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8H21M3 16h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      <a class="owner-link" href="admin.html" title="站长登录" aria-label="站长登录">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="8.4" r="3.6"/><path d="M5 19c.5-3.3 3.1-5 7-5s6.5 1.7 7 5"/></svg>
+      </a>
     </div>
   </header>
   <main>
-    <section class="hero">
-      <img class="bench" src="assets/bench.webp" fetchpriority="high" alt="" width="1923" height="818">
-      <div class="wrap intro">
-        <div class="lead">
-          <h1>你好，我是 <span>Jay<span class="dot">.</span></span></h1>
-          <p>我做数字电源，也写嵌入式固件。<br>这里记录我的电路设计、调试笔记和一些新想法。</p>
-          <div class="actions">
-            <a class="cta" href="#projects">浏览作品 <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-            <a class="text-link" href="#lab"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4V5h6v14h6v-7h4"/></svg>波形实验室</a>
+    <section class="hero" aria-roledescription="轮播图" aria-label="Jay Lab 精选" data-carousel>
+      <div class="slides">
+        <div class="slide is-current" role="group" aria-roledescription="幻灯片" aria-label="1 / 3，工作台简介">
+          <img class="slide-image" src="assets/bench.webp" alt="" width="1923" height="818" fetchpriority="high">
+          <div class="wrap intro">
+            <div class="lead">
+              <h1>你好，我是 <span>Jay</span><span class="dot">.</span></h1>
+              <p>我做数字电源，也写嵌入式固件。<br>这里记录我的电路设计、调试笔记和一些新想法。</p>
+              <a class="cta" href="projects.html">浏览作品 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            </div>
           </div>
+        </div>
+        <div class="slide" role="group" aria-roledescription="幻灯片" aria-label="2 / 3，数字电源项目" inert aria-hidden="true">
+          <img class="slide-image" src="assets/power.webp" alt="" width="1536" height="1024" fetchpriority="low">
+          <div class="wrap intro">
+            <div class="lead">
+              <h2>两相交错供电<span class="dot">.</span></h2>
+              <p>在 3 kW 级非隔离 DC/DC 项目里，<br>两路 PWM 的上升沿相隔 5 μs。</p>
+              <a class="cta" href="power.html">查看电源项目 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="slide" role="group" aria-roledescription="幻灯片" aria-label="3 / 3，嵌入式项目" inert aria-hidden="true">
+          <img class="slide-image" src="assets/mcu.webp" alt="" width="1536" height="1024" fetchpriority="low">
+          <div class="wrap intro">
+            <div class="lead">
+              <h2>10 μs 的周期<span class="dot">.</span></h2>
+              <p>从采样到计算，再到更新 PWM。<br>看看 GD32G553 怎样安排这段时间。</p>
+              <a class="cta" href="firmware.html">查看固件项目 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap slide-controls" hidden>
+        <div class="slide-index">
+          <button type="button" aria-label="第 1 张，工作台简介" aria-current="true">01</button>
+          <button type="button" aria-label="第 2 张，数字电源项目">02</button>
+          <button type="button" aria-label="第 3 张，嵌入式项目">03</button>
+          <button type="button" class="rotation" aria-label="暂停轮播"><svg class="pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><svg class="play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z"/></svg></button>
+        </div>
+        <div class="slide-arrows">
+          <button type="button" aria-label="上一张" class="previous"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <button type="button" aria-label="下一张" class="next"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div>
     </section>
@@ -47,73 +82,56 @@
     <section id="projects" class="wrap block">
       <div class="section-title">
         <h2>精选作品</h2>
-        <div class="filters" role="group" aria-label="按类别筛选作品" hidden>
-          <button type="button" aria-pressed="true">全部</button>
-          <button type="button" aria-pressed="false">数字电源</button>
-          <button type="button" aria-pressed="false">嵌入式</button>
-          <button type="button" aria-pressed="false">概念设计</button>
-        </div>
+        <nav class="filters" aria-label="作品分类">
+          <a href="projects.html">全部作品</a>
+          <a href="category-power.html">数字电源</a>
+          <a href="category-embedded.html">嵌入式</a>
+          <a href="category-design.html">概念设计</a>
+        </nav>
       </div>
-      <div class="collection" aria-live="polite">
+      <div class="collection">
         <article class="project">
-          <a href="power.html">
-            <figure><img src="assets/power.webp" alt="两只铜线绕制的环形电感与功率器件" width="1536" height="1024"></figure>
-            <div class="project-cat">数字电源</div>
-            <h3>3 kW 级非隔离 DC/DC <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
-            <p>在 100 kHz 下，让多路功率级错开工作。</p>
-          </a>
+          <a class="cover" href="power.html" aria-label="查看作品，3 kW 级非隔离 DC/DC" tabindex="-1"><figure><img src="assets/power.webp" alt="两只铜线绕制的环形电感与功率器件" width="1536" height="1024" loading="lazy"></figure></a>
+          <a class="project-cat" href="category-power.html">数字电源</a>
+          <h3><a href="power.html">3 kW 级非隔离 DC/DC <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+          <p>在 100 kHz 下，让多路功率级错开工作。</p>
         </article>
         <article class="project">
-          <a href="firmware.html">
-            <figure><img src="assets/mcu.webp" alt="接好调试线的微控制器开发板" width="1536" height="1024"></figure>
-            <div class="project-cat">嵌入式</div>
-            <h3>GD32G553 数字电源控制 <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
-            <p>把 PWM、采样和控制计算放到同一条时间轴上。</p>
-          </a>
+          <a class="cover" href="firmware.html" aria-label="查看作品，GD32G553 数字电源控制" tabindex="-1"><figure><img src="assets/mcu.webp" alt="接好调试线的微控制器开发板" width="1536" height="1024" loading="lazy"></figure></a>
+          <a class="project-cat" href="category-embedded.html">嵌入式</a>
+          <h3><a href="firmware.html">GD32G553 数字电源控制 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+          <p>把 PWM、采样和控制计算放到同一条时间轴上。</p>
         </article>
         <article class="project">
-          <a href="slim.html">
-            <figure><img src="assets/concept.webp" alt="银色超薄户外电源，屏幕与接口集中在短侧边" width="1536" height="1024"></figure>
-            <div class="project-cat">概念设计</div>
-            <h3>超薄户外电源 <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
-            <p>把所有接口移到短边，给桌面留一块安静的平面。</p>
-          </a>
+          <a class="cover" href="slim.html" aria-label="查看作品，超薄户外电源" tabindex="-1"><figure><img src="assets/concept.webp" alt="银色超薄户外电源，屏幕与接口集中在短侧边" width="1536" height="1024" loading="lazy"></figure></a>
+          <a class="project-cat" href="category-design.html">概念设计</a>
+          <h3><a href="slim.html">超薄户外电源 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+          <p>把所有接口移到短边，给桌面留一块安静的平面。</p>
         </article>
       </div>
-    </section>
-
-    <section id="lab" class="wrap block">
-      <div class="section-title"><h2>波形实验室</h2></div>
-      <div id="scope"><noscript>开启 JavaScript 后，可尝试调整交错 PWM 的相数和占空比。</noscript></div>
-      <p class="tip">试试两相交错，慢慢把占空比调到 50%。观察最下面那条线，它记录的是同一时刻有几路处于高电平。</p>
     </section>
 
     <section id="notes" class="wrap block notes">
-      <h2>实验笔记</h2>
-      <div class="notebook">
-          <details>
-            <summary><span>PWM 时序</span><strong>两相交错，占空比刚好 50% 会怎样？</strong><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
-            <div class="entry"><p>两路 100 kHz 的 PWM，每路周期是 10 μs。如果相位错开 180°，第二路的上升沿就比第一路晚 5 μs。</p><p>把占空比设成 50%，每路高电平也恰好持续 5 μs。理想情况下，两路轮流处于高电平，合计曲线会变成一条平直的线。这条线表示同时处于高电平的相数，实际电流纹波还取决于拓扑、电感和两相的一致性。</p><a href="#lab" id="demo">在实验室里看 50% 占空比 <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
-          </details>
-          <details>
-            <summary><span>功率损耗</span><strong>3 kW 逆变器，效率差一个点呢？</strong><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
-            <div class="entry"><p>先把输出固定在 3 000 W。整机的损耗等于输入功率减去输出功率。代入效率，就可以写成 <strong>3 000 × (1 / η − 1)</strong>。</p><p>假设整机效率达到 97%，损耗约为 92.8 W。提高到 98%，损耗约为 61.2 W。两者相差约 31.6 W。对一个想去掉风扇的机壳来说，这一个点很有分量。</p><p>这里用的是假设效率，用来估算散热负担。实际整机的效率还要在相同输入、输出和温度条件下测试。</p></div>
-          </details>
-          <details>
-            <summary><span>磁性元件</span><strong>开关频率翻倍，电感能小多少？</strong><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
-            <div class="entry"><p>用连续导通的理想 Buck 做个小推算。在输入输出电压、占空比和电感纹波目标相同的条件下，所需电感量与开关频率成反比。从 100 kHz 提到 200 kHz，理论所需电感量减半。</p><p>电感的体积能不能跟着减半？还要看饱和电流、绕组损耗和磁芯发热。频率提高后，开关器件每秒动作的次数也翻倍了。要判断这笔交换划不划算，我会把磁件和散热器占用的空间一起算进去。</p></div>
-          </details>
+      <div class="notes-heading">
+        <h2>实验笔记</h2>
+        <a class="more-link" href="notes.html">全部笔记 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
-    </section>
-
-    <section id="about">
-      <div class="wrap about block">
-        <h2>关于我</h2>
-        <div>
-          <p>我是 Jay，做电力电子和嵌入式开发。工作台上一头是代码，另一头是电路板。改几行固件，示波器上的两路方波就能错开半个周期。</p>
-          <p>最近我在琢磨，怎样把千瓦级电源做得更小、更安静。这里放着我做过的项目，也留着一些还在纸上的想法。</p>
-          <a class="text-link" href="https://github.com/dengxiangjie12138" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.39c.6.11.82-.26.82-.58l-.02-2.24c-3.34.72-4.04-1.42-4.04-1.42-.54-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.31 3.48 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.39 1.24-3.23-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18a4.66 4.66 0 0 1 1.24 3.23c0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.1.82 2.23l-.01 3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>在 GitHub 上找我 <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-        </div>
+      <div class="notebook">
+        <a class="note-link" href="note-pwm.html">
+          <span class="topic">PWM 时序</span>
+          <strong>两相交错，占空比刚好 50% 会怎样？</strong>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a class="note-link" href="note-loss.html">
+          <span class="topic">功率损耗</span>
+          <strong>3 kW 逆变器，效率差一个点呢？</strong>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a class="note-link" href="note-inductor.html">
+          <span class="topic">磁性元件</span>
+          <strong>开关频率翻倍，电感能小多少？</strong>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
       </div>
     </section>
   </main>
@@ -121,7 +139,6 @@
     <div class="wrap foot">
       <span>© Jay Lab</span>
       <span>站内配图由 AI 生成，仅作示意。</span>
-      <a class="admin-link" href="admin.html">站长登录</a>
       <a href="#home">回到顶部 <svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
     </div>
   </footer>

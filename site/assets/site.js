@@ -24,28 +24,4 @@
   document.addEventListener('focusin', e => {
     if (!e.target.closest('.bar')) setMenu(false)
   })
-
-  const filters = document.querySelector('.filters')
-  if (!filters) return
-  const cards = document.querySelectorAll('.project')
-  filters.hidden = false
-  filters.addEventListener('click', event => {
-    const selected = event.target.closest('button')
-    if (!selected) return
-    for (const button of filters.children) {
-      button.setAttribute('aria-pressed', String(selected === button))
-    }
-    for (const card of cards) {
-      card.hidden = selected !== filters.firstElementChild &&
-        selected.textContent !== card.querySelector('.project-cat').textContent
-    }
-  })
-
-  document.getElementById('demo').addEventListener('click', () => {
-    const duty = document.getElementById('scope-duty')
-    if (!duty) return
-    document.querySelector('#scope [data-phase="2"]').click()
-    duty.value = 50
-    duty.dispatchEvent(new Event('input'))
-  })
 })()

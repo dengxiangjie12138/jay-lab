@@ -1,0 +1,57 @@
+.note-lead {
+  display:grid;
+  grid-template-columns:minmax(0,46fr) minmax(0,54fr);
+  align-items:center;
+  gap:5%;
+  padding-block:clamp(28px,3vw,60px) clamp(36px,4vw,72px);
+  border-bottom:1px solid var(--rule);
+}
+.note-lead .project-cat {margin-top:0}
+.note-lead h1 {font-size:clamp(30px,3vw,50px); letter-spacing:-.04em; line-height:1.32; margin:12px 0 20px}
+.note-lead h1 span {display:block}
+.note-lead p,.note-copy p {font-size:clamp(16px,1.23vw,20px); line-height:1.95; color:#344e5c; text-wrap:pretty}
+.note-lead p {max-width:30em}
+.note-lead strong,.note-copy strong {color:var(--ink)}
+.note-lead figcaption {font-size:14px; line-height:1.65; color:var(--muted); margin-top:11px}
+.note-copy {max-width:760px; margin:auto; padding:clamp(32px,3.4vw,64px) 0 clamp(50px,5vw,88px)}
+.note-copy h2 {font-size:clamp(23px,1.9vw,32px); letter-spacing:-.025em; margin-bottom:15px; text-wrap:balance}
+.note-copy h2:not(:first-child) {margin-top:38px}
+.note-copy p+p {margin-top:14px}
+.note-copy sub {line-height:0}
+.note-copy table {border-collapse:collapse; width:100%; margin-block:22px; font-size:clamp(15px,1.15vw,18px); font-variant-numeric:tabular-nums}
+.note-copy th,.note-copy td {text-align:right; padding:11px 16px; border-bottom:1px solid var(--rule)}
+.note-copy th:first-child {text-align:left}
+.note-copy thead {color:var(--muted); background:#f4f7f8}
+.note-copy thead th {font-size:.92em; font-weight:500}
+.note-copy .target {background:#e8f7f4; color:var(--teal); font-weight:700}
+.note-copy .formula {background:#edf7f6; border-left:3px solid var(--teal); padding:13px 20px; margin-block:20px; color:var(--teal); font:600 clamp(16px,1.35vw,21px)/1.5 var(--mono)}
+.note-copy .formula sub {font-size:.72em}
+
+/* Graphs share a common 480-unit viewBox. */
+.note-plot {width:100%; height:auto; border-radius:12px; background:#061a28; color:#e7f2f7; font:19px/1 Arial,"PingFang SC","Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums}
+.note-plot text {fill:currentColor}
+.note-plot .dim {color:#afc5d2}
+.note-plot .amber {color:#ffcf32}
+.note-plot .mint {color:#48e4c1}
+.note-plot .value {color:var(--ink); font-weight:700}
+.note-plot .grid {fill:none; stroke:#365160; stroke-width:1.1; stroke-dasharray:4 5}
+.note-plot .trace {fill:none; stroke:currentColor; stroke-width:3.3; stroke-linejoin:round}
+.note-plot .guide {fill:none; stroke:#abc1cc; stroke-width:1.6}
+@media(max-width:940px) {
+  .note-lead {grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:26px}
+  .note-lead h1 {font-size:3.56vw}
+}
+@media(max-width:760px) {
+  .note-lead {grid-template-columns:100%; padding-block:24px 28px; gap:22px}
+  .note-lead h1 {font-size:clamp(25px,7.45vw,36px); margin:10px 0 14px}
+  .note-lead p {max-width:none}
+  .note-lead figcaption {font-size:13px; margin-top:9px}
+  .note-copy h2:not(:first-child) {margin-top:30px}
+  .note-copy th,.note-copy td {padding:10px 6px}
+  .note-copy table {font-size:14px}
+  .note-copy .formula {padding:13px 10px; font-size:clamp(13px,3.9vw,17px)}
+}
+@media(min-width:1960px) {
+  .note-copy {max-width:880px}
+  .note-lead figcaption {font-size:17px}
+}

@@ -1,0 +1,60 @@
+/* 首图和各项目共用一个画幅，较窄的屏幕改成上文下图。 */
+.hero {position:relative; isolation:isolate; overflow:hidden; background:var(--night); color:white}
+.slides {display:grid}
+.slide {grid-area:1/1; position:relative; isolation:isolate; opacity:0; pointer-events:none; transition:opacity .7s ease}
+.slide.is-current {opacity:1; pointer-events:auto; z-index:1}
+.slide-image {position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; object-position:68% 46%; user-select:none}
+.slide::before {position:absolute; content:""; z-index:-1; inset:0; background:linear-gradient(90deg,#020f17a1,transparent 63%),linear-gradient(#010911db,transparent 28%,transparent 75%,#01091196)}
+.slide:not(:first-child) .slide-image {left:auto; width:69%; object-position:center; mask-image:linear-gradient(90deg,transparent,#000 42%)}
+.slide:not(:first-child)::before {background:linear-gradient(90deg,#020e17 2%,#020e17dd 33%,#020e1722 69%),linear-gradient(#000c16ed,transparent 28%,transparent 64%,#000c16cd)}
+.intro {display:flex; align-items:center; min-height:clamp(580px,46vw,870px); padding:126px 0 110px}
+.lead h1,.lead h2 {font-size:clamp(46px,5.25vw,86px); line-height:1.25; letter-spacing:-.055em}
+.lead h1>span {font-size:1.14em}
+.lead p {color:#d4dfe4; margin:20px 0 32px; font-size:clamp(16px,1.29vw,22px); line-height:1.9}
+.slide-controls:not([hidden]) {position:absolute; z-index:2; left:50%; transform:translateX(-50%); bottom:clamp(22px,2.45vw,55px); display:flex; align-items:center; justify-content:space-between}
+.slide-index,.slide-arrows,.slide-index button {display:flex; align-items:center}
+.slide-index {gap:16px}
+.slide-index button {font:600 15px/1 var(--mono); min-height:44px; min-width:28px; justify-content:center; color:#afbfca}
+.slide-index button:not(.rotation)::after {content:""; background:var(--yellow); height:2px; width:0; transition:width .35s,margin .35s}
+.slide-index button[aria-current] {color:white}
+.slide-index button[aria-current]::after {width:clamp(42px,4vw,78px); margin-left:16px}
+.slide-controls button:hover {color:var(--yellow); border-color:var(--yellow)}
+.rotation svg {width:18px; height:18px; stroke-width:2.5}
+.rotation:not(.paused) .play,.rotation.paused .pause {display:none}
+.slide-arrows {gap:12px}
+.slide-arrows button {display:grid; place-items:center; width:44px; height:44px; background:#03101a80; border:1px solid #ffffff80; border-radius:50%; transition:border-color .2s,color .2s}
+.previous svg {transform:rotate(180deg)}
+@media(min-width:1960px){
+  .intro {min-height:min(42.55vw,max(870px,84svh))}
+  .lead h1,.lead h2 {font-size:clamp(86px,4.38vw,114px)}
+  .lead p {font-size:clamp(22px,1.07vw,26px); margin:24px 0 44px}
+  .slide-index button,.lead .cta {font-size:clamp(17px,.8vw,21px)}
+  .lead .cta {padding-inline:1.65em; height:3.15em}
+  .slide-arrows button {width:54px; height:54px}
+}
+@media(max-width:1000px){
+  .intro {min-height:525px; padding:115px 0 97px}
+  .slide-image {object-position:53% center}
+  .lead p {font-size:15px}
+}
+@media(max-width:760px){
+  .slide .slide-image,.slide:not(:first-child) .slide-image {inset:auto 0 0; height:clamp(295px,86vw,430px); width:100%; object-position:99% center; mask-image:none}
+  .slide:not(:first-child) .slide-image {object-position:center 42%}
+  .slide::before,.slide:not(:first-child)::before {background:linear-gradient(0deg,#020e17ed 0,transparent 26%,transparent 64%,var(--night) 99%) bottom/100% clamp(295px,86vw,430px) no-repeat}
+  .slide:not(:first-child)::before {background-image:linear-gradient(0deg,#020e17 0,transparent 34%,transparent 55%,var(--night) 97%)}
+  .intro {min-height:0; padding:108px 0 clamp(245px,76vw,394px)}
+  .lead h1,.lead h2 {font-size:clamp(34px,10vw,56px); line-height:1.32}
+  .lead p {font-size:clamp(14px,3.6vw,17px); margin:14px 0 23px}
+  .slide-index {gap:9px}
+  .slide-index button {font-size:14px; text-shadow:0 1px 5px #00121d}
+  .slide-index button:not([aria-current]) {color:#d7e8ee}
+  .slide-index button[aria-current]::after {width:33px; margin-left:10px}
+  .slide-controls:not([hidden]) {bottom:13px}
+  .slide-arrows {gap:9px}
+  .slide-arrows button {width:39px; height:39px}
+}
+@media(max-width:370px){
+  .lead p {font-size:13px}
+  .slide-index {gap:6px}
+  .slide-index button[aria-current]::after {width:24px; margin-left:5px}
+}
